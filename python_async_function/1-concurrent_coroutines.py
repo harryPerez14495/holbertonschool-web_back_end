@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """Execute multiple asynchronous coroutines concurrently."""
 import asyncio
-from bisect import insort
 from typing import List
 
 wait_random = __import__('0-basic_async_syntax').wait_random
 
 
 async def wait_n(n: int, max_delay: int) -> List[float]:
-    """Run wait_random n times and return delays in ascending order."""
+    """Run wait_random n times and return the completed delays."""
     tasks = [wait_random(max_delay) for _ in range(n)]
-    delays: List[float] = []
+    delays = []
 
     for task in asyncio.as_completed(tasks):
-        insort(delays, await task)
+        delays.append(await task)
 
     return delays
